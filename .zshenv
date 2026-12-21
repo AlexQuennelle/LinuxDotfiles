@@ -1,6 +1,7 @@
 export HISTFILE=~/.histfile
 export HISTSIZE=10000
 export SAVEHIST=10000
+export _JAVA_AWT_WM_NONREPARENTING=1
 
 # [ -f "/home/Alex/.ghcup/env" ] && . "/home/Alex/.ghcup/env" # ghcup-env
 export EDITOR=nvim

@@ -50,6 +50,16 @@ dirStack() {
 }
 alias d=dirStack
 
+setWake() {
+	day='tomorrow'
+	if [[ $(date +%H) -lt 12 ]]; then 
+		day='today'
+	fi
+	# echo "${day} 8:00"
+	# echo $(date +%s -d "${date} 8:00")
+	sudo rtcwake -m no -t $(date +%s -d "${day} 8:00")
+}
+
 # test whether $SSH_AUTH_SOCK is valid
 ssh-add -l 2>/dev/null >/dev/null
 # if not valid, then start ssh-agent using $SSH_AUTH_SOCK
@@ -63,3 +73,6 @@ fi
 eval "$(starship init zsh)"
 
 clear && fastfetch
+
+# Created by `pipx` on 2026-10-22 00:49:48
+export PATH="$PATH:/home/Alex/.local/bin"
